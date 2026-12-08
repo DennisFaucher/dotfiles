@@ -1,0 +1,47 @@
+# Comment to Test GitHub Sync
+[[ $- == *i* ]] && source -- "$HOME/.local/share/blesh/ble.sh" --attach=none
+
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="/Users/faucherd/.docker/bin:$PATH"
+export PATH="/Users/faucherd/.opencode/bin:$PATH"
+export PATH="/Users/faucherd/.codeium/windsurf/bin:$PATH"
+export PATH="$HOME/Library/Python/3.9/bin:$PATH"
+export NODE_EXTRA_CA_CERTS="/Library/Application Support/Netskope/STAgent/data/netskope-cert-bundle.pem"
+export REQUESTS_CA_BUNDLE="/Library/Application Support/Netskope/STAgent/data/netskope-cert-bundle.pem"
+export CURL_CA_BUNDLE="/Library/Application Support/Netskope/STAgent/data/netskope-cert-bundle.pem"
+export SSL_CERT_FILE="/Library/Application Support/Netskope/STAgent/data/netskope-cert-bundle.pem"
+export OLLAMA_CONTEXT_LENGTH=65536
+export TMPDIR=/Users/faucherd/Downloads/tmp
+
+function _update_ps1() {
+    PS1=$(powerline-shell --shell bash $?)
+}
+
+if [[ $TERM != linux && ! $PROMPT_COMMAND =~ _update_ps1 ]]; then
+    PROMPT_COMMAND="_update_ps1${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+fi
+
+alias ocodemouse='OPENCODE_DISABLE_MOUSE=1 opencode --dangerously-skip-permissions; clear'
+alias crushyolo='crush --yolo'
+alias claudemouse='CLAUDE_CODE_DISABLE_MOUSE=1 claude --dangerously-skip-permissions'
+alias cdb='cd /Users/faucherd/Documents/Sync/MBP-Personal/Programming/bash'
+alias transcribe='/Users/faucherd/Documents/Sync/MBP-Personal/Programming/Swift/transcribe-mps/.build/debug/transcribe-mps record'
+alias transcriber='/Users/faucherd/Documents/Sync/MBP-Personal/Programming/Swift/transcribe-mps/.build/debug/transcribe-mps record --mic "RODE NT-USB" --speakers "RODE NT-USB"'
+alias transcribes='/Users/faucherd/Documents/Sync/MBP-Personal/Programming/Swift/transcribe-mps/.build/debug/transcribe-mps record --mic "Sony Earbuds" --speakers "Sony Earbuds"'
+alias transcribem='/Users/faucherd/Documents/Sync/MBP-Personal/Programming/Swift/transcribe-mps/.build/debug/transcribe-mps record --mic "MacBook Pro Microphone"'
+alias sshn='ssh dennis@192.168.1.11'
+alias sshx='ssh dennis@192.168.86.44'
+alias fbj='/Users/faucherd/Documents/Sync/MBP-Personal/Programming/bash/fix_logseg_bold_journals.sh'
+alias logs='/Users/faucherd/Documents/Sync/MBP-Personal/Programming/bash/Claude/graylog_claude.sh'
+alias vpnup='wg-quick up "/Users/faucherd/Documents/Sync/MBP-Personal/Home Lab/WireGuard/GloucesterVPN.conf"'
+alias vpndown='wg-quick down "/Users/faucherd/Documents/Sync/MBP-Personal/Home Lab/WireGuard/GloucesterVPN.conf"'
+alias ripgrep='/opt/homebrew/bin/rg'
+alias btm='btm --theme default-light'
+alias brewup='brew update; brew doctor; brew upgrade --greedy -y; brew cleanup'
+alias brewcheck='brew outdated --greedy'
+alias fzfopen='open "$(fzf)"'
+alias unitui='/Applications/UniGetUI.app/Contents/MacOS/uniget tui'
+alias openworld='cd /Users/faucherd/Documents/Sync/MBP-Personal/Programming/Swift/OpenWorld && swift run -c release'
+alias summary='claude --resume 51fb012a-cc0f-4c99-8c86-f32bd8a4646f'
+
+[[ ! ${BLE_VERSION-} ]] || ble-attach
