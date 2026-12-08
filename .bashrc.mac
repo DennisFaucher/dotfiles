@@ -1,5 +1,6 @@
 # Comment to Test GitHub Sync
 # ...and another comment
+# ...and a third
 [[ $- == *i* ]] && source -- "$HOME/.local/share/blesh/ble.sh" --attach=none
 
 export PATH="$HOME/.local/bin:$PATH"
