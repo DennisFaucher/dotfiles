@@ -1,0 +1,120 @@
+#
+# ~/.bashrc
+#
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+# ble.sh - Bash Line Editor (syntax highlighting, autosuggestions, etc.).
+# Loaded with --attach=none here and attached at the end of this file so that
+# Starship can hook into it through blehook.
+if [[ -r ~/.local/share/blesh/ble.sh && -z ${BLE_VERSION-} ]]; then
+	source -- ~/.local/share/blesh/ble.sh --attach=none
+fi
+
+colors() {
+	local fgc bgc vals seq0
+
+	printf "Color escapes are %s\n" '\e[${value};...;${value}m'
+	printf "Values 30..37 are \e[33mforeground colors\e[m\n"
+	printf "Values 40..47 are \e[43mbackground colors\e[m\n"
+	printf "Value  1 gives a  \e[1mbold-faced look\e[m\n\n"
+
+	# foreground colors
+	for fgc in {30..37}; do
+		# background colors
+		for bgc in {40..47}; do
+			fgc=${fgc#37} # white
+			bgc=${bgc#40} # black
+
+			vals="${fgc:+$fgc;}${bgc}"
+			vals=${vals%%;}
+
+			seq0="${vals:+\e[${vals}m}"
+			printf "  %-9s" "${seq0:-(default)}"
+			printf " ${seq0}TEXT\e[m"
+			printf " \e[${vals:+${vals+$vals;}}1mBOLD\e[m"
+		done
+		echo; echo
+	done
+}
+
+[ -r /usr/share/bash-completion/bash_completion ] && . /usr/share/bash-completion/bash_completion
+
+# Window title is handled by ble.sh (bleopt prompt_xterm_title).
+
+use_color=true
+
+# Set colorful PS1 only on colorful terminals.
+# dircolors --print-database uses its own built-in database
+# instead of using /etc/DIR_COLORS.  Try to use the external file
+# first to take advantage of user additions.  Use internal bash
+# globbing instead of external grep binary.
+safe_term=${TERM//[^[:alnum:]]/?}   # sanitize TERM
+match_lhs=""
+[[ -f ~/.dir_colors   ]] && match_lhs="${match_lhs}$(<~/.dir_colors)"
+[[ -f /etc/DIR_COLORS ]] && match_lhs="${match_lhs}$(</etc/DIR_COLORS)"
+[[ -z ${match_lhs}    ]] \
+	&& type -P dircolors >/dev/null \
+	&& match_lhs=$(dircolors --print-database)
+[[ $'\n'${match_lhs} == *$'\n'"TERM "${safe_term}* ]] && use_color=true
+
+if ${use_color} ; then
+	# Enable colors for ls, etc.  Prefer ~/.dir_colors #64489
+	if type -P dircolors >/dev/null ; then
+		if [[ -f ~/.dir_colors ]] ; then
+			eval $(dircolors -b ~/.dir_colors)
+		elif [[ -f /etc/DIR_COLORS ]] ; then
+			eval $(dircolors -b /etc/DIR_COLORS)
+		fi
+	fi
+
+	alias ls='ls --color=auto'
+	alias grep='grep --colour=auto'
+	alias egrep='egrep --colour=auto'
+	alias fgrep='fgrep --colour=auto'
+fi
+
+unset use_color safe_term match_lhs sh
+
+# Starship prompt (migrated from fish)
+if command -v starship >/dev/null 2>&1; then
+	eval "$(starship init bash)"
+fi
+
+# Aliases (migrated from fish)
+alias update='sudo pacman -Syu ; yay; sudo snap refresh --list ; sudo snap refresh'
+alias ocodemouse='OPENCODE_DISABLE_MOUSE=1 opencode --dangerously-skip-permissions ; clear'
+alias btm='btm --theme default-light'
+alias pkgsearch='pacman -Ss'
+alias pkginstall='sudo pacman -Syu'
+alias pkgremove='sudo pacman -Rns'
+alias pkgupgrade='sudo pacman -Syu ; snap refresh --list ; sudo snap refresh'
+alias sshn='ssh dennis@192.168.1.11'
+alias yaysearch='yay -Ss'
+alias vpnup='wg-quick up "/home/dennis/sync/MBP-Personal/Home Lab/WireGuard/GloucesterVPN.conf"'
+alias vpndown='wg-quick down "/home/dennis/sync/MBP-Personal/Home Lab/WireGuard/GloucesterVPN.conf"'
+
+#alias cp="cp -i"                          # confirm before overwriting something
+#alias df='df -h'                          # human-readable sizes
+#alias free='free -m'                      # show sizes in MB
+#alias np='nano -w PKGBUILD'
+#alias more=less
+
+#xhost +local:root > /dev/null 2>&1
+
+# Bash won't get SIGWINCH if another process is in the foreground.
+# Enable checkwinsize so that bash will check the terminal size when
+# it regains control.  #65623
+# http://cnswww.cns.cwru.edu/~chet/bash/FAQ (E11)
+shopt -s checkwinsize
+
+shopt -s expand_aliases
+
+# export QT_SELECT=4
+
+# Enable history appending instead of overwriting.  #139609
+shopt -s histappend
+
+# Attach ble.sh (must come after all settings, including Starship init)
+[[ ! ${BLE_VERSION-} ]] || ble-attach
