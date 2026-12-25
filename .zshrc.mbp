@@ -107,6 +107,7 @@ source $ZSH/oh-my-zsh.sh
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
 # Prompt: powerline-shell
+export PATH="$PATH:$HOME/Library/Python/3.9/bin"
 powerline_precmd() {
   PS1="$(powerline-shell --shell zsh $?)"
 }
