@@ -8,10 +8,10 @@ export PATH="/Users/faucherd/.docker/bin:$PATH"
 export PATH="/Users/faucherd/.opencode/bin:$PATH"
 export PATH="/Users/faucherd/.codeium/windsurf/bin:$PATH"
 export PATH="$HOME/Library/Python/3.9/bin:$PATH"
-export NODE_EXTRA_CA_CERTS="/Library/Application Support/Netskope/STAgent/data/netskope-cert-bundle.pem"
-export REQUESTS_CA_BUNDLE="/Library/Application Support/Netskope/STAgent/data/netskope-cert-bundle.pem"
-export CURL_CA_BUNDLE="/Library/Application Support/Netskope/STAgent/data/netskope-cert-bundle.pem"
-export SSL_CERT_FILE="/Library/Application Support/Netskope/STAgent/data/netskope-cert-bundle.pem"
+export NODE_EXTRA_CA_CERTS="$HOME/.netskope-ca-dedup.pem"
+export REQUESTS_CA_BUNDLE="$HOME/.netskope-ca-dedup.pem"
+export CURL_CA_BUNDLE="$HOME/.netskope-ca-dedup.pem"
+export SSL_CERT_FILE="$HOME/.netskope-ca-dedup.pem"
 export OLLAMA_CONTEXT_LENGTH=65536
 export TMPDIR=/Users/faucherd/Downloads/tmp
 
