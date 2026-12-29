@@ -141,3 +141,5 @@ alias summary='claude --resume 51fb012a-cc0f-4c99-8c86-f32bd8a4646f'
 
 # Homebrew before system tools
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+
+export PATH="$HOME/.local/bin:$PATH"
